@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Zest Works</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="AI that learns to operate critical infrastructure. Get more from existing power plants, with less unplanned downtime and fewer failed starts.">
+<link rel="canonical" href="https://zestworks.ai/">
+<meta property="og:title" content="Zest Works">
+<meta property="og:description" content="AI that learns to operate critical infrastructure. Get more from existing power plants, with less unplanned downtime and fewer failed starts.">
+<meta property="og:url" content="https://zestworks.ai/">
+<meta name="theme-color" content="#F5F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A201E" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+@font-face{font-family:"Plex Serif";src:url(/fonts/plex-serif-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(/fonts/plex-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(/fonts/plex-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{color-scheme:light dark;
+--serif:"Plex Serif",Georgia,serif;--mono:"Plex Mono",ui-monospace,monospace;
+--bg:light-dark(#f5f3ec,#1a201e);--card:light-dark(#fdfcf8,#222a27);--ink:light-dark(#1a201e,#f5f3ec);--mute:light-dark(#4d5552,#b3b8b2);
+--line:light-dark(#d9d5c9,#39423e);--warm:light-dark(#fdfcf8,#222a27);--accent:light-dark(#d44726,#f05b38);--apricot:light-dark(#e2926f,#f4b89a);
+--trace:light-dark(#8f958f,#6f7873);--rest:light-dark(#e4dfd2,#3d4743);
+--gate:light-dark(#92400e,#f6cf7a);--gatebg:light-dark(#fdf0c4,#4a3711);--gateln:light-dark(#e0a90f,#8a6a1c);
+--stop:light-dark(#b91c1c,#fca5a5);--stopbg:light-dark(#fde3e1,#4b1f1f);--stopln:light-dark(#f1a7a3,#8a3b3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0;padding:0}ol,ul{list-style:none}
+.w{max-width:1240px;margin:auto;padding-inline:max(5vw,20px)}
+h1,h2,h3,.logo{font-family:var(--serif)}
+h1{font-size:clamp(38px,5.5vw,72px);line-height:1.08;font-weight:500;letter-spacing:-.022em;max-width:16.5em;text-wrap:balance}
+h2{font-size:clamp(30px,3.7vw,48px);line-height:1.12;font-weight:500;letter-spacing:-.018em;text-wrap:balance}
+h3{font-size:23px;line-height:1.25;font-weight:500;letter-spacing:-.01em;margin-bottom:10px}
+p{max-width:62ch;text-wrap:pretty}.m{color:var(--mute)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;padding-block:20px}
+.logo{display:flex;align-items:center;gap:13px;font-weight:500;font-size:25px;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.logo svg{height:29px;width:auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:light-dark(#38413d,#fff)}.btn:focus-visible{outline:3px solid light-dark(#1e4ed8,#8fabff);outline-offset:3px}
+header .btn{min-height:44px;padding:0 20px}
+.hero{padding-block:clamp(36px,6vw,84px) 0}
+.sub{font-size:clamp(18px,1.9vw,23px);line-height:1.4;margin:24px 0 28px;max-width:44em}
+.plant{margin-top:clamp(8px,2vw,28px)}
+.row{display:grid;grid-template-columns:44px 11.5em minmax(0,1fr);align-items:center;column-gap:16px;border-top:1px solid var(--line);height:clamp(58px,5.4vw,70px)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row>svg.i{width:40px;height:40px;fill:none;stroke:var(--mute);stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}
+.row b{display:block;font-weight:600;font-size:16px;line-height:1.25;letter-spacing:-.01em}.row small{display:block;font:400 13px/1.35 var(--mono);color:var(--mute)}
+.tr{position:relative;height:100%}
+.tr svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tr path{fill:none;stroke:var(--trace);stroke-width:1.75;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.row.on{height:clamp(150px,15vw,190px)}.row.on>svg.i{stroke:var(--ink)}.row.on .tr path.o{stroke:var(--ink);stroke-width:3}
+.act{position:absolute;inset-block:0;background:var(--gatebg)}
+.tag{position:absolute;font:500 14px/1.25 var(--mono);white-space:nowrap}
+.pill{padding:3px 8px;border:1px solid var(--gateln);border-radius:6px;background:var(--gatebg);color:var(--gate)}.pill.trip{border-color:var(--stopln);background:var(--stopbg);color:var(--stop)}
+.dot{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--bg);border:4px solid var(--gate);transform:translate(-50%,-50%)}
+.cap{font:400 13px/1.5 var(--mono);padding-block:12px}
+section{padding-block:clamp(56px,8vw,112px)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:clamp(28px,4vw,52px)}
+.steps li{border-top:2px solid var(--ink);padding-top:20px}
+.note{margin-top:40px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(32px,6vw,96px)}
+#plant{padding-bottom:0}.txt p{font-size:clamp(18px,1.9vw,23px);line-height:1.4}.txt p+p{margin-top:18px}
+#today{background:var(--warm);border-top:1px solid var(--line)}
+#today .lead{font-size:clamp(18px,1.9vw,23px);line-height:1.4;margin-top:20px;max-width:44em}
+.res{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:48px clamp(28px,4vw,64px);margin-top:clamp(32px,4vw,56px)}
+.res li{border-top:2px solid var(--ink);padding-top:20px;display:flex;flex-direction:column}
+.big{font-size:clamp(44px,5vw,68px);line-height:1;font-weight:700;letter-spacing:-.04em;white-space:nowrap}.big.a{color:var(--accent)}
+.res .what{margin:10px 0 28px;min-height:3em}
+.viz{height:168px;margin-top:auto;font:400 14px/1.2 var(--mono)}.viz b{font-weight:500}
+.bars{display:flex;flex-direction:column;justify-content:center;gap:22px}
+.bars span{display:flex;justify-content:space-between;margin-bottom:8px}
+.bars i,.cols i,.cols u{display:block;border-radius:4px}
+.bars i{height:22px;background:var(--rest);border-radius:0 4px 4px 0}.bars i.now{background:var(--accent)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(28px,4vw,64px);margin-top:auto}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;text-align:center}
+.cols div{display:grid;grid-template-rows:auto 1fr auto;gap:7px}.cols u{position:relative;width:100%;max-width:44px;margin-inline:auto;background:var(--rest);text-decoration:none;overflow:hidden}
+.cols i{position:absolute;inset:auto 0 0;background:var(--accent);border-radius:0}
+.dots{display:flex;flex-direction:column;justify-content:center;gap:12px}.dots svg{width:100%;height:auto;max-width:420px;fill:var(--accent)}
+#end{background:light-dark(#1a201e,#101513);color:#f5f3ec;border-top:6px solid var(--accent)}
+#end .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
+#end .btn{background:#f5f3ec;color:#1a201e}#end .btn:hover{background:#fff}#end .btn:focus-visible{outline-color:#fff}
+footer{padding-block:24px;font-size:15px;text-align:center;text-wrap:balance}
+@media(max-width:940px){.tag.trip{white-space:normal;width:min-content}}
+@media(max-width:820px){.res .what{min-height:0}.steps,.two,.res{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.duo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.tag{font-size:12px}.pill.trip{padding:2px 4px;margin-left:-5px}.row{grid-template-columns:32px 7.4em minmax(0,1fr);column-gap:10px}.row>svg.i{width:30px;height:30px}.row b{font-size:15px}.row small{font-size:11.5px;letter-spacing:-.03em;white-space:nowrap}.row.on{height:auto;grid-template-rows:58px 150px}.row.on .tr{grid-column:1/-1}.tag.trip{white-space:normal;width:min-content}}
+.rep{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:16px;line-height:1.3}
+.rep .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:16px 20px;background:var(--gatebg)}
+.rep .top span{font:500 14px/1.4 var(--mono);color:var(--gate)}
+.rep li{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.7fr) minmax(0,1.2fr);gap:4px 16px;align-items:center;padding:16px 20px;border-top:1px solid var(--line)}
+.rep .src{color:var(--mute);font:400 13.5px/1.4 var(--mono);padding-left:20px;position:relative}
+.rep .src:before{content:"";position:absolute;left:0;top:.3em;width:10px;height:10px;border-radius:50%;border:2.5px solid light-dark(#1e4ed8,#8fabff)}
+#compliance{padding-bottom:0}#compliance h2+p{margin-top:24px}
+@media(max-width:520px){.rep li{grid-template-columns:minmax(0,1fr) auto}.rep .src{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="w">
+  <div class="logo"><svg viewBox="8 12 84 76" aria-hidden="true"><path fill="var(--accent)" d="M9.5 12H41.5A32.5 32.5 0 0 1 74 44.5H9.5A1.5 1.5 0 0 1 8 43V13.5A1.5 1.5 0 0 1 9.5 12Z"/><path fill="var(--apricot)" d="M26 55.5H90.5A1.5 1.5 0 0 1 92 57V86.5A1.5 1.5 0 0 1 90.5 88H58.5A32.5 32.5 0 0 1 26 55.5Z"/></svg>Zest Works</div>
+  <a class="btn" href="#end">Talk to us</a>
+</header>
+<main>
+<div class="hero">
+  <div class="w">
+    <h1>AI that learns to operate critical infrastructure.</h1>
+    <p class="sub m">Get more from existing power plants, with less unplanned downtime and fewer failed starts.</p>
+  </div>
+  <div class="w"><div class="plant" role="img" aria-label="Illustration of sensor readings over time for a turbine, boiler, feedwater pump, condenser, cooling tower and chiller. Most stay steady. The pump's vibration climbs, giving an early warning and time to act before the pump trips.">
+    <div class="row"><svg class="i" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 15v10l22 8V7zM11 12.5v15M18.500 10v20M26 20h10M31 15v10"/></svg><div><b>Turbine</b><small>Speed</small></div><div class="tr"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50.9L4 48.9L8 47.7L12 48.7L16 49.0L20 49.4L24 46.6L28 46.3L32 48.3L36 47.8L40 48.8L44 48.1L48 46.8L52 46.6L56 49.7L60 46.5L64 46.0L68 45.6L72 47.1L76 47.2L80 46.8L84 47.3L88 47.8L92 48.4L96 49.0L100 48.3L104 46.3L108 49.2L112 47.1L116 48.6L120 47.4L124 49.2L128 48.5L132 49.7L136 53.3L140 49.7L144 50.8L148 48.5L152 49.7L156 50.7L160 49.9L164 50.4L168 50.1L172 48.8L176 50.4L180 48.8L184 51.6L188 48.8L192 50.0L196 49.1L200 49.9L204 48.0L208 49.5L212 48.1L216 49.4L220 48.5L224 47.8L228 46.5L232 48.1L236 47.6L240 48.7L244 46.3L248 47.2L252 47.1L256 46.8L260 46.7L264 46.6L268 45.8L272 45.4L276 46.1L280 47.3L284 48.5L288 48.1L292 48.4L296 48.3L300 48.5L304 48.2L308 49.1L312 50.6L316 48.6L320 48.5L324 51.8L328 50.3L332 51.5L336 51.8L340 49.9L344 54.2L348 53.9L352 52.4L356 53.4L360 53.0L364 52.2L368 53.3L372 54.1L376 55.1L380 54.9L384 54.3L388 55.9L392 53.6L396 55.4L400 55.8L404 54.2L408 52.5L412 53.4L416 54.6L420 54.8L424 55.8L428 52.8L432 53.7L436 54.2L440 53.0L444 50.4L448 53.6L452 55.0L456 53.3L460 50.9L464 51.2L468 51.6L472 53.8L476 51.5L480 50.7L484 52.1L488 50.1L492 52.1L496 49.1L500 49.2L504 50.4L508 51.1L512 50.2L516 49.8L520 47.4L524 48.6L528 48.8L532 48.9L536 50.2L540 49.3L544 50.7L548 50.0L552 49.7L556 50.4L560 50.9L564 51.5L568 50.2L572 50.6L576 49.5L580 52.9L584 52.9L588 51.3L592 51.0L596 50.3L600 51.9L604 52.0L608 54.2L612 52.1L616 50.9L620 49.0L624 53.2L628 51.7L632 49.6L636 51.4L640 49.3L644 54.7L648 51.8L652 51.0L656 49.9L660 47.4L664 49.3L668 47.5L672 49.5L676 46.2L680 47.2L684 49.2L688 49.3L692 45.9L696 45.2L700 47.6L704 47.3L708 45.0L712 45.1L716 44.9L720 44.1L724 44.5L728 46.6L732 45.8L736 47.3L740 44.9L744 44.9L748 44.0L752 45.0L756 43.8L760 43.4L764 46.3L768 47.4L772 46.9L776 47.7L780 46.8L784 46.0L788 47.2L792 47.1L796 46.6L800 46.3L804 46.9L808 48.8L812 49.4L816 49.0L820 51.4L824 50.4L828 51.1L832 52.1L836 50.1L840 49.1L844 52.3L848 50.9L852 53.3L856 52.3L860 53.2L864 53.0L868 49.9L872 53.0L876 51.5L880 51.4L884 51.7L888 52.9L892 52.9L896 53.0L900 49.9L904 50.9L908 48.8L912 51.2L916 51.8L920 50.1L924 51.0L928 50.8L932 51.5L936 49.4L940 49.2L944 49.2L948 51.8L952 51.0L956 49.6L960 50.0L964 49.8L968 49.9L972 49.5L976 49.4L980 48.4L984 49.2L988 51.9L992 50.8L996 50.4L1000 50.3"/></svg></div></div>
+    <div class="row"><svg class="i" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 36V11a10 7 0 0 1 20 0v25zM10 27h20M16 33c0-3 4-3 4-6 0 3 4 3 4 6"/></svg><div><b>Boiler</b><small>Drum pressure</small></div><div class="tr"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 55.0L4 60.2L8 57.3L12 51.4L16 57.8L20 52.3L24 50.2L28 60.1L32 52.7L36 54.4L40 55.8L44 51.1L48 50.1L52 42.9L56 48.1L60 47.2L64 47.5L68 40.9L72 47.7L76 37.8L80 41.6L84 42.1L88 38.5L92 44.2L96 35.1L100 50.0L104 47.9L108 44.0L112 43.3L116 41.3L120 48.3L124 50.6L128 46.6L132 42.5L136 46.6L140 52.5L144 42.2L148 45.4L152 51.5L156 51.7L160 55.2L164 51.4L168 44.2L172 47.7L176 45.1L180 54.9L184 40.4L188 50.0L192 44.7L196 45.8L200 41.8L204 50.7L208 41.4L212 44.7L216 47.4L220 42.9L224 49.6L228 49.7L232 46.5L236 58.3L240 54.6L244 60.8L248 59.1L252 59.6L256 62.3L260 61.3L264 60.1L268 65.5L272 67.1L276 63.2L280 58.0L284 61.6L288 56.7L292 55.7L296 64.2L300 65.2L304 63.5L308 58.4L312 59.8L316 58.6L320 53.2L324 50.5L328 55.3L332 52.6L336 53.6L340 49.1L344 58.3L348 55.4L352 52.0L356 58.9L360 46.2L364 49.4L368 53.7L372 56.2L376 59.5L380 51.1L384 56.3L388 66.0L392 58.8L396 53.9L400 57.1L404 58.8L408 52.8L412 51.3L416 56.4L420 59.3L424 56.2L428 45.8L432 56.8L436 53.4L440 48.4L444 46.7L448 47.6L452 40.2L456 47.7L460 47.4L464 41.1L468 42.0L472 44.8L476 36.7L480 37.3L484 47.3L488 48.1L492 46.7L496 45.7L500 47.2L504 52.9L508 47.3L512 53.0L516 50.1L520 51.3L524 53.4L528 52.8L532 52.7L536 55.9L540 57.9L544 60.9L548 53.8L552 58.1L556 52.8L560 58.2L564 56.7L568 56.6L572 50.4L576 49.2L580 45.2L584 49.8L588 44.9L592 45.0L596 49.4L600 54.0L604 50.7L608 40.6L612 46.3L616 50.4L620 50.0L624 47.0L628 56.0L632 49.1L636 51.5L640 52.3L644 50.6L648 48.8L652 57.4L656 56.1L660 47.0L664 55.5L668 54.9L672 54.6L676 51.3L680 50.2L684 51.6L688 54.0L692 55.5L696 41.5L700 48.1L704 46.3L708 42.3L712 36.5L716 38.4L720 35.9L724 38.4L728 36.7L732 39.5L736 35.7L740 29.8L744 33.9L748 35.8L752 36.7L756 37.4L760 42.7L764 45.2L768 37.7L772 40.4L776 41.2L780 45.5L784 41.7L788 44.3L792 41.9L796 41.8L800 47.6L804 43.0L808 49.8L812 53.5L816 48.6L820 49.4L824 46.1L828 42.1L832 48.9L836 44.9L840 47.7L844 48.0L848 49.1L852 52.5L856 45.6L860 46.5L864 39.6L868 48.1L872 41.5L876 41.9L880 49.2L884 37.3L888 48.0L892 50.3L896 48.0L900 56.7L904 49.9L908 55.3L912 48.9L916 50.1L920 61.4L924 61.9L928 54.8L932 59.5L936 53.0L940 54.2L944 61.7L948 60.9L952 58.7L956 55.9L960 55.5L964 51.1L968 56.9L972 49.9L976 48.6L980 54.1L984 46.3L988 44.3L992 50.5L996 41.4L1000 42.9"/></svg></div></div>
+    <div class="row on"><svg class="i" viewBox="0 0 40 40" aria-hidden="true"><circle cx="18" cy="22" r="11"/><path d="M18 11h17v8h-6.500M10 36h16M18 22l5-5M18 22l-6.500 2.500M18 22l3 6.500"/></svg><div><b>Feedwater pump</b><small>Vibration</small></div><div class="tr"><span class="act" style="left:52.0%;width:32.0%"></span><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path class="o" d="M0 79.9L4 79.8L8 80.7L12 81.0L16 79.4L20 79.6L24 80.0L28 79.9L32 80.0L36 77.7L40 79.0L44 77.8L48 76.6L52 78.7L56 78.4L60 78.4L64 79.1L68 79.7L72 79.2L76 79.9L80 79.1L84 80.5L88 80.0L92 79.5L96 79.3L100 79.1L104 78.7L108 77.9L112 76.8L116 75.4L120 76.0L124 76.0L128 75.9L132 75.1L136 76.4L140 75.4L144 75.7L148 76.6L152 77.5L156 77.3L160 77.2L164 77.2L168 79.3L172 78.7L176 79.1L180 78.2L184 78.6L188 78.1L192 77.8L196 76.9L200 76.7L204 77.9L208 75.6L212 77.2L216 78.7L220 78.5L224 78.4L228 78.8L232 78.8L236 81.4L240 80.2L244 80.9L248 81.8L252 81.5L256 81.0L260 80.1L264 80.0L268 78.8L272 79.0L276 77.5L280 77.5L284 77.3L288 77.1L292 75.9L296 76.3L300 76.0L304 76.0L308 77.2L312 77.3L316 77.0L320 77.8L324 76.9L328 77.5L332 77.1L336 77.6L340 78.4L344 77.6L348 77.0L352 76.9L356 76.2L360 76.2L364 75.0L368 75.8L372 75.3L376 76.2L380 76.4L384 77.0L388 76.7L392 79.3L396 78.3L400 79.2L404 79.7L408 80.0L412 79.7L416 80.9L420 81.3L424 80.3L428 78.8L432 79.0L436 79.4L440 77.9L444 77.9L448 77.5L452 77.2L456 77.7L460 78.0L464 76.0L468 76.1L472 78.6L476 78.0L480 77.8L484 77.1L488 77.7L492 76.2L496 78.9L500 77.0L504 76.4L508 75.3L512 75.4L516 73.1L520 72.1L524 70.3L528 70.0L532 69.6L536 70.2L540 68.1L544 67.8L548 68.1L552 68.4L556 70.9L560 67.9L564 70.2L568 71.8L572 71.9L576 70.7L580 70.8L584 69.2L588 69.2L592 66.9L596 68.9L600 67.1L604 65.8L608 64.9L612 64.0L616 64.0L620 63.6L624 65.7L628 62.9L632 63.7L636 64.0L640 65.3L644 65.0L648 65.6L652 64.4L656 63.9L660 63.3L664 62.0L668 60.2L672 58.1L676 54.8L680 55.7L684 52.3L688 51.4L692 51.4L696 46.1L700 48.0L704 46.5L708 43.2L712 45.2L716 43.6L720 46.8L724 45.5L728 47.9L732 45.1L736 46.7L740 45.3L744 41.7L748 44.5L752 40.8L756 39.1L760 40.8L764 36.2L768 34.9L772 35.9L776 33.9L780 32.4L784 35.3L788 33.8L792 34.9L796 36.4L800 35.1L804 39.5L808 34.4L812 38.0L816 38.2L820 33.9L824 36.3L828 30.9L832 34.8L836 31.0L840 28.2L844 49.8L848 66.4L852 77.0L856 83.8L860 88.2L864 91.0L868 92.8L872 93.9L876 94.7L880 95.2L884 95.5L888 95.7L892 95.8L896 95.9L900 95.9L904 95.9L908 96.0L912 96.0L916 96.0L920 96.0L924 96.0L928 96.0L932 96.0L936 96.0L940 96.0L944 96.0L948 96.0L952 96.0L956 96.0L960 96.0L964 96.0L968 96.0L972 96.0L976 96.0L980 96.0L984 96.0L988 96.0L992 96.0L996 96.0L1000 96.0"/></svg><span class="dot" style="left:52.0%;top:72.1%"></span><span class="tag pill" style="left:52.0%;top:72.1%;transform:translate(-50%,14px)">Early warning</span><span class="tag" style="left:68.0%;top:10px;transform:translateX(-50%);color:var(--gate)">Time to act</span><span class="tag pill trip" style="left:calc(84.0% + 10px);top:22.2%">Pump trips</span></div></div>
+    <div class="row"><svg class="i" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 12h30v17H5zM12 12V6M28 29v6M5 17.500h24M35 23.500H11"/></svg><div><b>Condenser</b><small>Back pressure</small></div><div class="tr"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46.8L4 41.7L8 49.5L12 48.5L16 43.3L20 44.2L24 49.2L28 54.4L32 53.4L36 52.4L40 51.0L44 54.9L48 54.5L52 65.3L56 51.9L60 56.4L64 64.8L68 59.1L72 67.6L76 62.0L80 63.7L84 62.1L88 58.1L92 60.3L96 74.5L100 67.5L104 67.2L108 68.4L112 66.1L116 67.4L120 60.9L124 60.1L128 64.4L132 57.3L136 51.7L140 55.3L144 52.6L148 56.4L152 49.2L156 46.5L160 48.5L164 55.8L168 47.8L172 47.8L176 46.5L180 47.2L184 49.6L188 51.3L192 37.8L196 51.1L200 45.2L204 44.1L208 56.4L212 45.5L216 55.3L220 51.5L224 43.2L228 50.4L232 52.0L236 48.6L240 39.3L244 48.3L248 49.1L252 45.1L256 57.9L260 48.5L264 47.5L268 47.3L272 44.5L276 43.8L280 46.7L284 46.6L288 41.9L292 42.5L296 35.5L300 42.7L304 35.8L308 38.8L312 32.7L316 33.3L320 35.5L324 28.3L328 43.7L332 32.1L336 31.5L340 28.3L344 38.4L348 37.6L352 33.1L356 26.1L360 30.5L364 36.2L368 32.1L372 30.2L376 31.2L380 34.2L384 38.9L388 37.2L392 41.4L396 54.9L400 51.5L404 40.3L408 47.4L412 47.1L416 46.9L420 52.8L424 47.2L428 47.6L432 47.6L436 48.8L440 54.8L444 52.3L448 42.7L452 46.2L456 44.1L460 50.6L464 47.3L468 49.6L472 44.7L476 35.9L480 45.7L484 44.2L488 45.0L492 36.6L496 42.5L500 39.0L504 39.0L508 43.8L512 44.1L516 39.1L520 36.1L524 33.4L528 42.6L532 51.0L536 46.8L540 38.2L544 45.4L548 52.1L552 58.7L556 57.5L560 54.9L564 55.0L568 50.3L572 53.6L576 54.6L580 53.0L584 56.9L588 54.9L592 57.9L596 62.4L600 58.9L604 56.8L608 53.1L612 46.5L616 51.7L620 53.4L624 45.4L628 54.0L632 45.8L636 47.6L640 43.3L644 38.0L648 51.5L652 36.2L656 44.5L660 37.2L664 40.3L668 35.0L672 36.4L676 42.1L680 46.6L684 34.5L688 38.6L692 43.2L696 36.8L700 43.4L704 37.5L708 44.4L712 44.6L716 48.8L720 45.9L724 39.9L728 48.9L732 41.8L736 50.6L740 54.4L744 50.8L748 46.0L752 53.8L756 49.3L760 42.9L764 46.5L768 53.9L772 45.9L776 47.1L780 44.4L784 37.8L788 42.2L792 45.2L796 43.8L800 41.4L804 32.1L808 46.2L812 43.5L816 44.5L820 45.5L824 37.7L828 37.1L832 41.4L836 47.8L840 33.6L844 40.7L848 39.5L852 46.1L856 51.3L860 44.8L864 42.1L868 49.2L872 49.2L876 45.2L880 57.4L884 52.7L888 59.4L892 52.0L896 63.9L900 53.9L904 65.8L908 54.1L912 68.8L916 61.6L920 56.8L924 62.8L928 65.4L932 59.4L936 61.3L940 64.3L944 61.8L948 48.5L952 59.4L956 62.4L960 61.1L964 63.4L968 55.2L972 68.8L976 60.4L980 57.7L984 60.7L988 59.8L992 55.8L996 52.5L1000 59.8"/></svg></div></div>
+    <div class="row"><svg class="i" viewBox="0 0 40 40" aria-hidden="true"><path d="M9 36c5-10 5-18 3-28h16c-2 10-2 18 3 28zM10.500 32h19M15 4h10"/></svg><div><b>Cooling tower</b><small>Water temperature</small></div><div class="tr"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45.7L4 47.0L8 47.4L12 46.9L16 50.7L20 46.2L24 41.4L28 49.4L32 52.7L36 49.0L40 53.1L44 50.3L48 45.5L52 40.7L56 46.9L60 45.4L64 49.6L68 57.5L72 40.4L76 43.7L80 52.2L84 51.7L88 43.4L92 44.5L96 45.0L100 51.5L104 38.6L108 36.0L112 44.4L116 35.3L120 38.4L124 46.0L128 37.4L132 37.6L136 38.1L140 32.2L144 38.0L148 39.7L152 29.5L156 35.4L160 36.4L164 41.5L168 43.5L172 39.7L176 51.9L180 34.7L184 42.5L188 48.5L192 45.2L196 43.6L200 47.1L204 48.9L208 49.8L212 55.6L216 43.0L220 54.2L224 52.3L228 54.1L232 64.2L236 61.5L240 60.6L244 44.7L248 60.6L252 49.3L256 53.0L260 55.3L264 67.1L268 47.9L272 63.6L276 65.6L280 62.2L284 58.0L288 62.0L292 51.8L296 53.6L300 55.6L304 48.6L308 51.0L312 53.0L316 48.2L320 55.1L324 47.8L328 43.4L332 46.8L336 45.0L340 42.4L344 50.4L348 56.4L352 44.6L356 46.3L360 46.3L364 41.3L368 53.5L372 48.8L376 55.7L380 48.9L384 50.6L388 60.8L392 51.8L396 55.2L400 61.3L404 54.0L408 61.4L412 53.1L416 57.4L420 56.7L424 64.9L428 59.2L432 58.6L436 65.4L440 71.6L444 57.9L448 75.5L452 56.8L456 61.6L460 60.0L464 73.4L468 67.1L472 65.9L476 70.5L480 67.8L484 61.9L488 58.8L492 53.0L496 66.2L500 57.5L504 57.2L508 58.0L512 59.6L516 59.3L520 58.3L524 64.2L528 57.9L532 46.1L536 53.8L540 44.8L544 42.4L548 51.3L552 43.9L556 45.6L560 52.8L564 53.3L568 48.5L572 43.4L576 34.1L580 50.6L584 41.6L588 48.8L592 49.5L596 48.5L600 55.8L604 50.9L608 51.2L612 49.5L616 59.2L620 58.1L624 46.9L628 54.9L632 56.0L636 59.8L640 47.9L644 55.1L648 58.7L652 57.6L656 60.7L660 57.2L664 45.6L668 52.3L672 59.5L676 61.7L680 56.5L684 65.8L688 55.6L692 58.1L696 58.6L700 55.8L704 61.4L708 51.9L712 47.9L716 55.7L720 47.9L724 46.3L728 48.5L732 49.6L736 45.3L740 50.3L744 40.2L748 36.8L752 39.9L756 40.8L760 52.8L764 50.7L768 40.2L772 38.3L776 38.9L780 42.5L784 36.9L788 44.2L792 39.1L796 33.1L800 38.1L804 45.9L808 50.1L812 46.0L816 46.2L820 53.0L824 61.3L828 55.3L832 46.0L836 46.9L840 57.8L844 50.7L848 46.6L852 44.3L856 47.5L860 56.6L864 53.7L868 50.6L872 54.1L876 48.2L880 57.7L884 55.8L888 58.1L892 51.3L896 58.1L900 46.9L904 56.4L908 56.6L912 49.9L916 55.3L920 56.6L924 40.3L928 40.6L932 36.8L936 46.0L940 37.9L944 32.1L948 39.6L952 32.7L956 48.2L960 37.3L964 40.5L968 32.6L972 30.4L976 39.3L980 42.0L984 33.1L988 31.5L992 36.5L996 41.7L1000 35.9"/></svg></div></div>
+    <div class="row"><svg class="i" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="9" width="30" height="23" rx="3"/><path d="M20 13v15M13.500 16.700l13 7.600M26.500 16.700l-13 7.600M10 32v4M30 32v4"/></svg><div><b>Chiller</b><small>Compressor load</small></div><div class="tr"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 57.5L4 58.5L8 58.9L12 63.3L16 62.8L20 62.8L24 63.5L28 64.3L32 64.2L36 64.6L40 63.8L44 63.7L48 63.4L52 63.4L56 63.2L60 63.8L64 63.4L68 63.8L72 65.4L76 65.8L80 66.1L84 66.3L88 66.4L92 65.0L96 64.6L100 63.6L104 63.7L108 62.7L112 63.3L116 63.1L120 63.5L124 57.6L128 51.5L132 45.4L136 40.3L140 34.6L144 34.8L148 36.4L152 37.6L156 37.7L160 37.9L164 37.5L168 36.7L172 36.3L176 36.0L180 35.8L184 36.6L188 36.8L192 35.1L196 35.0L200 35.5L204 35.1L208 35.4L212 37.0L216 37.9L220 36.9L224 37.3L228 38.1L232 37.3L236 36.8L240 37.8L244 38.4L248 37.8L252 38.2L256 43.1L260 48.0L264 52.8L268 57.9L272 64.2L276 64.9L280 64.7L284 65.6L288 66.2L292 65.0L296 65.0L300 66.0L304 65.6L308 64.8L312 65.7L316 65.4L320 64.5L324 64.7L328 65.0L332 65.0L336 64.9L340 65.9L344 65.3L348 64.8L352 63.9L356 63.0L360 61.9L364 61.6L368 61.7L372 63.3L376 64.0L380 64.0L384 64.0L388 58.6L392 52.5L396 47.0L400 41.2L404 35.6L408 36.4L412 36.1L416 36.0L420 37.0L424 37.2L428 36.3L432 36.0L436 36.9L440 36.5L444 36.8L448 36.7L452 36.8L456 37.2L460 36.3L464 36.4L468 36.9L472 37.0L476 35.3L480 36.7L484 35.9L488 36.1L492 36.6L496 36.8L500 35.9L504 35.7L508 34.7L512 33.5L516 33.8L520 40.2L524 45.6L528 50.7L532 56.8L536 62.8L540 63.2L544 64.1L548 66.0L552 66.2L556 66.3L560 65.6L564 64.4L568 63.9L572 63.5L576 62.6L580 62.5L584 62.9L588 62.5L592 63.5L596 64.0L600 63.9L604 63.7L608 64.2L612 63.4L616 63.3L620 63.5L624 63.6L628 63.4L632 63.2L636 63.3L640 63.3L644 63.7L648 64.2L652 58.6L656 52.0L660 46.1L664 40.7L668 34.9L672 35.2L676 36.1L680 36.1L684 36.7L688 36.1L692 36.1L696 35.7L700 35.9L704 35.4L708 35.5L712 35.5L716 36.0L720 35.8L724 34.8L728 35.1L732 34.9L736 34.2L740 34.8L744 36.0L748 37.3L752 38.0L756 38.5L760 38.4L764 36.7L768 35.7L772 35.6L776 35.4L780 35.2L784 42.3L788 48.6L792 54.1L796 60.1L800 65.7L804 66.1L808 65.2L812 64.9L816 65.4L820 65.5L824 65.0L828 64.5L832 64.4L836 64.2L840 64.3L844 64.8L848 65.6L852 65.5L856 64.1L860 65.3L864 64.6L868 64.1L872 63.7L876 64.8L880 64.0L884 64.3L888 64.1L892 63.7L896 62.4L900 61.4L904 60.8L908 61.3L912 62.5L916 57.3L920 52.4L924 46.9L928 41.0L932 35.4L936 35.5L940 35.4L944 35.8L948 36.3L952 35.6L956 36.0L960 34.6L964 35.0L968 34.3L972 33.8L976 33.8L980 35.8L984 36.0L988 36.7L992 37.4L996 37.5L1000 37.3"/></svg></div></div>
+  </div></div>
+  <p class="w cap m">Illustration: sensor readings from equipment across one plant.</p>
+</div>
+
+<section id="plant"><div class="w two">
+  <h2>The whole plant, as one system</h2>
+  <div class="txt"><p>Pumps, boilers, condensers, coolers and chillers depend on each other, and in hybrid plants, so do batteries. One weak part can stop everything.</p>
+  <p class="m">We build AI systems that learn from your sensor readings, maintenance tickets and operators' past decisions.</p></div>
+</div></section>
+
+<section id="compliance"><div class="w two">
+  <div class="txt"><h2>Compliance reports, drafted from your own records</h2><p>The same sensor data, logs and work orders go into the reports your regulators ask for.</p></div>
+  <div><div class="rep"><div class="top"><b>Quarterly compliance report</b><span>Draft for staff review</span></div>
+    <ul>
+      <li><b>NOx, 3-hour average</b><span>2.1 ppm</span><span class="src">Emissions monitor</span></li>
+      <li><b>Cooling water discharge</b><span>71 °F</span><span class="src">Outlet sensor</span></li>
+      <li><b>Monitor calibration</b><span>Passed</span><span class="src">Work order</span></li>
+      <li><b>Starts this quarter</b><span>14</span><span class="src">Operator log</span></li>
+    </ul></div><p class="cap m">Illustration: a draft report for one plant.</p></div>
+</div></section>
+
+<section id="how"><div class="w">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><h3>Learn from your plant's history</h3><p class="m">We bring SCADA data, work orders, outage logs and older paper records together in one place.</p></li>
+    <li><h3>Test against what really happened</h3><p class="m">We tune on that history and grade the system against past events with known outcomes.</p></li>
+    <li><h3>Your staff decide</h3><p class="m">Every proposal comes with a clear explanation, and your staff approve each action before it runs.</p></li>
+  </ol>
+  <p class="note">We work on top of the systems your plant already uses. We only use models that don't train on your data.</p>
+</div></section>
+
+<section id="today"><div class="w">
+  <h2>In use today</h2>
+  <p class="lead">Our systems support daily work at an EV charging owner and operator. They draft purchase orders, check closeout packages for missing items, and flag dates that have slipped.</p>
+  <ul class="res">
+    <li><p class="big a">5 minutes</p><p class="what">to prepare a week's purchase orders, down from 3 to 4 hours. Our system generated 86% of orders on average, September to November.</p>
+      <div class="duo"><div class="viz bars" role="img" aria-label="Weekly time to prepare purchase orders. Before: 3 to 4 hours. Now: 5 minutes. Bars drawn to scale."><div><span>Before<b>3 to 4 hours</b></span><i style="width:100%;background:linear-gradient(90deg,var(--rest) 75%,transparent 75%),repeating-linear-gradient(135deg,var(--rest) 0 3px,transparent 3px 7px)"></i></div><div><span>Now<b>5 minutes</b></span><i class="now" style="width:2.1%"></i></div></div>
+      <div class="viz cols" role="img" aria-label="Share of monthly purchase orders generated by our system in 2026. September 78%, October 80%, November 100%."><div><b>78%</b><u><i style="height:78%"></i></u><span>Sep</span></div><div><b>80%</b><u><i style="height:80%"></i></u><span>Oct</span></div><div><b>100%</b><u><i style="height:100%"></i></u><span>Nov</span></div></div></div></li>
+    <li><p class="big">1,000+</p><p class="what">assets we manage operations for.</p>
+      <div class="viz dots" role="img" aria-label="1,000 dots, one for each asset."><svg viewBox="0 0 400 160" aria-hidden="true"><defs><pattern id="d" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.500"/></pattern></defs><path fill="url(#d)" d="M0 0h400v160H0z"/></svg><span>One dot per asset</span></div></li>
+  </ul>
+</div></section>
+
+<section id="end"><div class="w"><h2>Tell us about your plant.</h2><a class="btn" href="mailto:mohit@zestworks.ai?subject=Zest%20Works">Talk to us</a></div></section>
+</main>
+<footer class="w m">Built with <span role="img" aria-label="love">❤️</span> in San Francisco and <span style="white-space:nowrap">Washington, D.C.</span></footer>
+</body>
+</html>
