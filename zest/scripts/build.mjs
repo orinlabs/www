@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const zest = new URL('../', import.meta.url);
 const read = (path, encoding = 'utf8') => readFileSync(new URL(path, zest), encoding);
 
-const FONT_FILES = ['plex-serif-500', 'inter', 'plex-mono-400', 'plex-mono-500'];
+const FONT_FILES = ['plex-serif-500', 'inter', 'plex-mono-500'];
 const fonts = Object.fromEntries(
   FONT_FILES.map((name) => [`/fonts/${name}.woff2`, read(`site/fonts/${name}.woff2`, 'base64')]),
 );
